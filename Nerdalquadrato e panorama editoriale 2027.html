@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Nerdalquadrato e panorama editoriale 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#10131c; --muted:#5a6172;
+  --line:#d7dbe3; --red:#d92323; --blue:#1d4ed8; --yellow:#f5b301; --green:#0e7c4a;
+  --inkpanel:#10131c; --inkpanel-ink:#f4f5f7; --inkpanel-muted:#aab2c4;
+  --shadow:0 10px 30px rgba(16,19,28,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c0e14;--surface:#151924;--surface2:#1c212f;--ink:#eef0f6;--muted:#a3abc0;--line:#2a3040;
+  --red:#ff4d4d;--blue:#6ea8ff;--yellow:#ffc61a;--green:#3ecf8e;--inkpanel:#05070c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--blue);text-underline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.src{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.src a{color:var(--muted)}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:3px 8px;border:1.5px solid currentColor;border-radius:999px;vertical-align:middle}
+.tag.ver{color:var(--green)} .tag.est{color:#b97d00} @media(prefers-color-scheme:dark){.tag.est{color:var(--yellow)}}
+.tag.dic{color:var(--blue)} .tag.inf{color:var(--red)} .tag.nv{color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;color:var(--ink);text-decoration:none;font-weight:600;font-size:.85rem;padding:9px 12px;border-radius:999px;min-height:38px;display:flex;align-items:center}
+nav a:hover{background:var(--surface2)}
+nav .brand{font-family:Anton,sans-serif;letter-spacing:.02em;font-size:1rem;padding-left:0}
+nav .brand sup{color:var(--red)}
+
+/* hero */
+.hero{background:var(--inkpanel);color:var(--inkpanel-ink);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(circle,#fff 1.1px,transparent 1.2px);background-size:18px 18px;
+  mask-image:linear-gradient(115deg,transparent 55%,#000 100%);-webkit-mask-image:linear-gradient(115deg,transparent 55%,#000 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:52px;padding-bottom:46px}
+.hero .kicker{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.hero h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;font-size:clamp(2.5rem,7.5vw,5.2rem);margin:14px 0 18px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero h1 .sq{color:var(--yellow)}
+.hero .lede{font-family:Newsreader,serif;font-style:italic;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.45;max-width:62ch;color:#e6e9f2;margin:0 0 28px}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.verdict{border:1.5px solid #343b4f;border-radius:16px;padding:18px;background:rgba(255,255,255,.03)}
+.verdict .v{font-family:Anton,sans-serif;font-size:2rem;text-transform:uppercase;line-height:1}
+.verdict.yes .v{color:#3ecf8e}.verdict.no .v{color:#ff5c5c}.verdict.cond .v{color:var(--yellow)}
+.verdict h3{margin:8px 0 6px;font-size:1rem}
+.verdict p{margin:0;color:var(--inkpanel-muted);font-size:.92rem}
+.hero .meta{margin-top:24px;color:var(--inkpanel-muted);font-size:.85rem;max-width:75ch}
+.hero .meta a{color:#c9d4ff}
+
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-num{font-family:Anton,sans-serif;color:var(--red);font-size:1.6rem}
+h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.05;margin:0}
+.sec-sub{color:var(--muted);max-width:72ch;margin:6px 0 26px;font-size:1.02rem}
+h3{line-height:1.25}
+.card{min-width:0;overflow-wrap:break-word;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:6px 0}
+.small{font-size:.9rem;color:var(--muted)}
+.big-num{font-family:Anton,sans-serif;font-size:2.4rem;line-height:1}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:.85rem;color:var(--muted)}
+.legend b{color:var(--ink)}
+
+/* bars */
+.bar-row{display:grid;grid-template-columns:190px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bar-row:last-child{border-bottom:none}
+.bar-label{font-weight:700;font-size:.93rem}.bar-label span{display:block;font-weight:400;color:var(--muted);font-size:.8rem;font-family:"IBM Plex Mono",monospace}
+.bar-track{background:var(--surface2);border-radius:6px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--blue);border-radius:6px;transition:width .6s ease}
+.bar-fill.red{background:var(--red)} .bar-fill.yellow{background:var(--yellow)} .bar-fill.green{background:var(--green)}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:.95rem}
+.bar-note{grid-column:2/4;font-size:.8rem;color:var(--muted);margin-top:-4px}
+
+/* tabs / chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* competitor */
+.comp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.comp{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;text-align:left;color:var(--ink);width:100%;transition:border-color .15s,transform .15s}
+.comp:hover{border-color:var(--muted)}
+.comp[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 1.5px var(--red)}
+.comp h3{margin:0 0 4px;font-size:1.05rem}
+.comp .model{font-family:"IBM Plex Mono",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--red);font-weight:600}
+.comp p{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.comp .strong{margin-top:10px;font-size:.85rem}.comp .strong b{color:var(--ink)}
+#comp-detail{margin-top:16px;border:2px solid var(--ink);border-radius:18px;background:var(--surface);padding:24px}
+#comp-detail h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.6rem;margin:0 0 4px}
+.detail-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;margin-top:12px}
+.detail-cols h4{margin:14px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
+.detail-cols p{margin:0;font-size:.95rem}
+.lesson{background:var(--surface2);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.95rem}
+.lesson b:first-child{color:var(--red)}
+
+/* forces */
+.force .big-num{color:var(--red)}
+.force h3{margin:10px 0 6px}
+.force p{margin:0 0 10px;color:var(--muted);font-size:.93rem}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.slider-row{margin:18px 0}
+.slider-row label{display:flex;justify-content:space-between;font-weight:700;font-size:.93rem;gap:12px}
+.slider-row label output{font-family:"IBM Plex Mono",monospace;color:var(--red)}
+input[type=range]{width:100%;height:40px;accent-color:var(--red);margin:0}
+.calc-out{background:var(--inkpanel);color:var(--inkpanel-ink);border-radius:18px;padding:24px}
+.calc-out .row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed #343b4f;font-size:.95rem}
+.calc-out .row b{font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.calc-out .total{font-size:1.1rem;border-bottom:none}
+.calc-out .total b{color:var(--yellow);font-size:1.35rem}
+.calc-out .note{color:var(--inkpanel-muted);font-size:.85rem;margin-top:12px}
+
+/* do/dont */
+.dd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dd .card{border-top:6px solid var(--green)} .dd .card.no{border-top-color:var(--red)} .dd .card.stop{border-top-color:var(--yellow)}
+.dd h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.3rem;margin:0 0 10px}
+.dd ul{margin:0;padding-left:18px}.dd li{margin:8px 0;font-size:.94rem}
+
+/* pillars + stack */
+.pillar .n{font-family:Anton,sans-serif;font-size:2rem;color:var(--blue)}
+.stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.stack div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stack h4{margin:0 0 4px;font-size:.95rem}.stack p{margin:0;font-size:.86rem;color:var(--muted)}
+.stack .role{font-family:"IBM Plex Mono",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--red);font-weight:600}
+
+/* scenarios */
+.scen-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.scen-btn{text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;color:var(--ink)}
+.scen-btn .letter{font-family:Anton,sans-serif;font-size:1.8rem;color:var(--muted)}
+.scen-btn h3{margin:4px 0 4px;font-size:1rem}.scen-btn p{margin:0;font-size:.86rem;color:var(--muted)}
+.scen-btn[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 1.5px var(--red)}
+.scen-btn[aria-pressed="true"] .letter{color:var(--red)}
+.rec-badge{display:inline-block;background:var(--green);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+
+/* roadmap */
+.road3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.road div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative}
+.road .when{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--red);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.road ul{margin:8px 0 0;padding-left:18px;font-size:.9rem}.road li{margin:6px 0}
+.kill li{margin:10px 0}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.kpi ul{margin:6px 0;padding-left:18px}.kpi li{margin:7px 0;font-size:.94rem}
+
+footer{margin-top:64px;background:var(--inkpanel);color:var(--inkpanel-muted);padding:40px 0 48px;font-size:.88rem}
+footer h2{color:var(--inkpanel-ink);font-size:1.5rem;margin-bottom:14px}
+footer ul{columns:2;column-gap:36px;padding-left:18px;margin:0}
+footer li{margin:7px 0;break-inside:avoid;overflow-wrap:anywhere}
+footer a{color:#c9d4ff}
+.callout{border:2px dashed var(--red);border-radius:16px;padding:20px 22px;background:var(--surface);font-size:1.02rem}
+.callout strong{color:var(--red)}
+
+@media(max-width:860px){
+  .verdicts,.grid2,.grid3,.comp-grid,.dd,.calc,.detail-cols,.kpi{grid-template-columns:minmax(0,1fr)}
+  .road3{grid-template-columns:minmax(0,1fr)!important}
+  nav .wrap{flex-wrap:wrap;overflow-x:visible}
+  .stack,.road{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .scen-btns{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:1fr auto}
+  .bar-track{grid-column:1/3;order:3}
+  .bar-note{grid-column:1/3;order:4}
+  footer ul{columns:1}
+  section{padding-top:40px}
+}
+@media(max-width:520px){.stack,.road{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sezioni">
+  <div class="wrap">
+    <a class="brand" href="#top">NERD<sup>2</sup>&nbsp;·&nbsp;2027</a>
+    <a href="#nerdalquadrato">Nerdalquadrato</a>
+    <a href="#panorama">Panorama</a>
+    <a href="#contesto">Contesto 2027</a>
+    <a href="#economia">Economia</a>
+    <a href="#strategia">Cosa fare</a>
+    <a href="#scenari">Scenari e roadmap</a>
+    <a href="#fonti">Fonti</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker">Dossier editoriale · Ricerca del 12 dicembre 2026 · Decisioni per il 2027</div>
+    <h1>Ha senso un progetto nerd nel <em>2027</em><span class="sq">?</span></h1>
+    <p class="lede">Sì, come community verticale e asset di fiducia. No, come testata generalista di news che vive di pubblicità display. Nerdalquadrato va evoluto restringendo e rendendo proprietaria la relazione con chi lo segue; un clone nato da zero, senza volto, nicchia utile o community preesistente, non ha senso.</p>
+    <div class="verdicts">
+      <div class="verdict yes"><div class="v">Sì, condizionato</div><h3>Evoluzione di nerdalquadrato</h3><p>Ha già la cosa difficile da comprare: canali Telegram tematici attivi da anni, gruppi e abitudine quotidiana. L'asset è la community distribuita, non il portale.</p></div>
+      <div class="verdict no"><div class="v">No</div><h3>Clone da zero, news generaliste</h3><p>Un altro sito + social di news nerd entra contro Everyeye, Movieplayer, creator, account ufficiali e risposte AI, con costi di attenzione altissimi.</p></div>
+      <div class="verdict cond"><div class="v">Sì, se…</div><h3>Da zero creator-led o utility-led</h3><p>Una persona riconoscibile, una nicchia stretta con un problema ricorrente, distribuzione video/Telegram/WhatsApp dal giorno uno, sito come archivio.</p></div>
+    </div>
+    <p class="meta">Ogni numero qui sotto porta la sua etichetta di affidabilità e la fonte. I follower non sono persone uniche, le visite stimate non sono utenti unici e sommare i canali duplica la stessa audience. Per i piccoli siti le stime di traffico divergono anche di 3 volte tra strumenti: sono ordini di grandezza, non misure.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section aria-label="Legenda">
+  <div class="legend">
+    <span><span class="tag ver">Verificato</span> letto il 12/12/2026 su fonte primaria o pubblica</span>
+    <span><span class="tag est">Stima di terzi</span> Similarweb, Semrush, HypeStat, aggregatori: non traffico certificato</span>
+    <span><span class="tag dic">Dichiarato</span> affermato dall'editore, non auditato</span>
+    <span><span class="tag nv">Non verificabile</span> senza login o analytics privati</span>
+    <span><span class="tag inf">Inferenza</span> giudizio strategico dell'analista</span>
+  </div>
+</section>
+
+<!-- 1 NERDALQUADRATO -->
+<section id="nerdalquadrato">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Cos'è nerdalquadrato</h2></div>
+  <p class="sec-sub">Un <strong>network amatoriale multi-canale a trazione Telegram</strong>, con sito WordPress di supporto. Si definisce «prima di tutto un network» e «progetto editoriale amatoriale… privo di alcuna finalità commerciale o di lucro» (©2020–2026) <span class="tag ver">Verificato</span> <span class="src"><a href="https://www.nerdalquadrato.it/chi-siamo/">nerdalquadrato.it/chi-siamo</a></span>. La pagina staff conferma: «nessuno di noi percepisce un compenso monetario» e cerca redattori Telegram, redattori sito, videomaker e doppiatore TikTok <span class="src"><a href="https://www.nerdalquadrato.it/come-entrare-nello-staff/">nerdalquadrato.it/come-entrare-nello-staff</a> (verificato live)</span>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Telegram è il vero centro <span class="tag est">Stime di terzi</span></h3>
+    <p class="small">Hub @NerdAlQuadrato con canali tematici, ciascuno con bot di assistenza e gruppo di discussione collegato: un'architettura da community, non solo broadcast <span class="src"><a href="https://t.me/s/nerdalquadrato">t.me/s/nerdalquadrato</a></span>. Iscritti rilevati a dicembre 2026 da aggregatori terzi; le metriche di engagement tra strumenti sono incoerenti (vedi note).</p>
+    <div id="tg-bars"></div>
+    <p class="small" style="margin-bottom:0">Il formato: titolo in maiuscolo, sintesi tradotta, fonte estera citata. Pregi: velocità, riconoscibilità, fonte dichiarata. Limiti <span class="tag inf">Inferenza</span>: quasi mai link all'articolo specifico, poca analisi, duplicazioni cross-canale. Il valore non è «sapere la news» — la sanno tutti — ma <strong>filtrare, ordinare, proteggere dagli spoiler e far discutere</strong>. La campagna spoiler-free su <em>Avengers: Doomsday</em> con gruppo spoiler separato è esattamente quel valore.</p>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0">Il sito: piccolo, secondario</h3>
+      <p><span class="big-num">5–15 mila</span> <span class="small">visite/mese, ordine di grandezza prudente</span> <span class="tag est">Stima di terzi, debole</span></p>
+      <p class="small">HypeStat riporta ~15.211 visite/mese affiancando SimilarWeb 14.905 e Semrush 4.995, con validità dichiarata 9 marzo 2026: stima vecchia e internamente incoerente, <strong>non un dato di dicembre 2026</strong> <span class="src"><a href="https://hypestat.com/info/nerdalquadrato.it">hypestat.com/info/nerdalquadrato.it</a></span>.</p>
+      <ul class="tight">
+        <li>Menu Marvel, DC, Star Wars, Cinema, Videogames, Fumetti, Tecnologia, Recensioni, Network; sottopagine <strong>Timeline</strong> Marvel (oggi–2029), DC (oggi–2031), Star Wars (oggi–2027) <span class="tag ver">Verificato live</span>. <span class="tag inf">Inferenza</span> Le timeline sono il seme più interessante: utilità evergreen, non news.</li>
+        <li>Recensioni con voto (film, serie, giochi, tech), guide, interviste; a dicembre 2026 attivo, con vuoti e concentrazione su poche firme. Presenza a Etna Comics per il terzo anno consecutivo nel 2026 <span class="src"><a href="https://www.nerdalquadrato.it/etna-comics-2026-intervista-giulio-rincione/">nerdalquadrato.it</a></span>.</li>
+        <li>Monetizzazione visibile: cookie pubblicitari («1211 terze parti»), link Altervista, «Supportaci» verso Ko-Fi, canale offerte con affiliazione Amazon dichiarata. <span class="tag nv">Non verificabile</span> se il display generi ricavi materiali.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Gli altri canali: deboli o dormienti</h3>
+      <ul class="tight">
+        <li><strong>Instagram</strong> frammentato: @dcnewsitaly ~2,2 mila follower (post feb–mar 2026, like ~57–150); @cinemanewsitaly <strong>270 follower</strong> (post apr–set 2026). Follower aggiornati di @nerdalquadrato e @newsmarvelitaly: <span class="tag nv">Non verificabile</span> pubblicamente.</li>
+        <li><strong>YouTube</strong> dormiente: video in evidenza di 1–4 anni fa, top ~19 mila view, molti tra 250 e 2.200. Iscritti non verificabili dall'indice. È il buco strategico maggiore: YouTube è dove restano ricerca, evergreen e monetizzazione video <span class="tag inf">Inferenza</span>.</li>
+        <li><strong>X</strong> ~613 follower <span class="tag est">Stima di terzi</span> <span class="src"><a href="https://mixerno.space/twitter-user-counter/nerdalquadrato">mixerno.space</a>, crawl ~4/12/2026</span>: presidio del nome, non distribuzione.</li>
+        <li><strong>TikTok</strong>: profili Marvel/DC dichiarati, videonews con doppiaggio; follower/view affidabili <span class="tag nv">Non verificabile</span>.</li>
+        <li><strong>Newsletter, WhatsApp, podcast, Discord</strong>: nessun prodotto strutturato collegato dal sito. Nessuna lista email proprietaria: la community vive solo su Telegram, piattaforma non proprietaria.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--green)">Punti di forza</h3>
+      <ul class="tight">
+        <li>Longevità dal 2020 e costanza; specializzazione franchise riconoscibile</li>
+        <li>Gruppi di discussione e gestione spoiler: fiducia da «fan come noi»</li>
+        <li>Presenza a fiere (Etna Comics), accesso crescente a recensioni, prodotti in prova, anteprime</li>
+        <li>Costi fissi bassi: può sopravvivere dove un media business morirebbe</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--red)">Debolezze e incoerenze</h3>
+      <ul class="tight">
+        <li><strong>«Nessun lucro» vs Ko-Fi, affiliazioni, cookie pubblicitari, prodotti in prova.</strong> Non necessariamente un problema legale, ma di chiarezza: servono trasparenza e disclosure.</li>
+        <li><strong>Dispersione:</strong> Marvel+DC+Star Wars+Cinema+MonsterVerse+giochi+fumetti+tech+poster+offerte. Per volontari, una fabbrica di burnout.</li>
+        <li><strong>Nessun volto:</strong> i creator vincono con persone; qui c'è un logo. Fiducia istituzionale ma fredda.</li>
+        <li><strong>Il sito non è destinazione:</strong> i post Telegram rimandano alla home generica, non a schede utili. Niente archivio cercabile, niente conversione.</li>
+        <li><span class="tag nv">Non verificabile</span> forma giuridica, titolare, registrazione testata, traffico reale, ricavi, staff effettivo.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PANORAMA -->
+<section id="panorama">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Il panorama italiano</h2></div>
+  <p class="sec-sub">I «grandi» non sono replicabili: Everyeye e Movieplayer sono macchine editoriali con milioni di visite stimate, database, video, live e concessionarie. Lega Nerd, pur ridimensionata, resta sopra nerdalquadrato per traffico stimato e brand. NerdMovieProductions dimostra il modello opposto che funziona per un piccolo: <strong>creator con volto + formati di analisi e spiegazione</strong>. Tocca un progetto per la scheda completa.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <h3 style="margin-top:0">Scala a confronto — visite mensili stimate <span class="tag est">Stime di terzi</span></h3>
+    <p class="small">Barre in scala logaritmica: ogni tacca vale ×10. Strumenti e mesi diversi, quindi <strong>non confrontabili come misure</strong> — servono solo a vedere gli ordini di grandezza. I numeri dichiarati dagli editori (es. Everyeye 13 milioni di utenti unici/mese secondo HideDesign, senza data chiara) sono perimetri diversi e non vanno sommati né mescolati con le stime.</p>
+    <div id="scale-bars"></div>
+  </div>
+
+  <div class="chips" role="group" aria-label="Filtra per modello">
+    <button class="chip" data-filter="all" aria-pressed="true">Tutti</button>
+    <button class="chip" data-filter="portale" aria-pressed="false">Portali e database</button>
+    <button class="chip" data-filter="verticale" aria-pressed="false">Verticali nerd/pop</button>
+    <button class="chip" data-filter="gaming" aria-pressed="false">Testate videogiochi</button>
+    <button class="chip" data-filter="creator" aria-pressed="false">Creator e community</button>
+  </div>
+  <div class="comp-grid" id="comp-grid"></div>
+  <div id="comp-detail" aria-live="polite"></div>
+
+  <div class="callout" style="margin-top:20px">
+    <strong>La lezione trasversale:</strong> chi regge nel 2027 vende qualcosa che la news gratuita non dà — un database utile (Movieplayer, MYmovies), una persona di fiducia (NerdMovieProductions, i creator), una scelta guidata (Hall of Series: «cosa guardo ora?»), una nicchia con eventi (AnimeClick). Chi vende solo news tradotte compete con tutti, gratis.
+  </div>
+</section>
+
+<!-- 3 CONTESTO -->
+<section id="contesto">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Le forze del 2027</h2></div>
+  <p class="sec-sub">La news breve tradotta da Deadline/Variety/THR è ormai commodity: la stessa informazione arriva gratis da grandi portali, creator, account ufficiali, aggregatori e risposte AI. Ecco i numeri che cambiano il senso di questi progetti.</p>
+  <div class="grid3">
+    <div class="card force"><div class="big-num">−33%</div><h3>Referral Google ai siti di news</h3><p>Calo globale novembre 2024 → novembre 2025 (Chartbeat, 2.576 siti, riportato dal Reuters Institute); Discover −21%. Gli editori interpellati si aspettano un ulteriore calo intorno al 43% in tre anni: è un'aspettativa, non una misura, e non è provato che tutto sia effetto delle AI Overviews.</p><p class="src"><a href="https://www.politics.ox.ac.uk/news/news-publishers-expect-search-traffic-fall-more-40-next-three-years-new-risj-report-finds">politics.ox.ac.uk</a> · index, 12/12/2026</p></div>
+    <div class="card force"><div class="big-num">8% vs 15%</div><h3>Click con riepilogo AI</h3><p>Pew Research (900 adulti USA, marzo 2025): si clicca un risultato tradizionale nell'8% delle visite con riepilogo AI, contro il 15% senza; circa l'1% clicca i link dentro il riepilogo. Le AI Overviews sono in Italia dal 26/03/2025, AI Mode in italiano dall'08/10/2025.</p><p class="src"><a href="https://wpengine.com/blog/ai-overviews-impacting-publishers/">wpengine.com</a> · <a href="https://www.roccobalzama.it/blog/zero-click-ai-overviews-traffico.html">roccobalzama.it</a></p></div>
+    <div class="card force"><div class="big-num">8%</div><h3>Italiani che pagano le news online</h3><p>Digital News Report Italia 2026; solo il 20% accede direttamente ai siti delle testate. Un paywall generalista nerd è una trappola: donazioni e membership possono funzionare solo come sostegno di community.</p><p class="src"><a href="https://masterx.iulm.it/today/digital-news-report/">masterx.iulm.it</a> · sintesi secondaria dati Reuters Institute</p></div>
+    <div class="card force"><div class="big-num">+74 / −25</div><h3>Dove puntano gli editori</h3><p>Reuters Institute 2026 (280 leader media), net score delle priorità off-platform: YouTube +74, TikTok +56, Instagram +41; SEO tradizionale −25. Il 76% vuole staff «più creator», il 50% partner creator.</p><p class="src"><a href="https://www.politics.ox.ac.uk/news/news-publishers-expect-search-traffic-fall-more-40-next-three-years-new-risj-report-finds">politics.ox.ac.uk</a></p></div>
+    <div class="card force"><div class="big-num">37,1M</div><h3>Utenti mensili YouTube in Italia</h3><p>Medie 2024 Audicom/Audiweb rielaborate da Vincos: YouTube 37,1M, Facebook 35,8M, Instagram 32,9M, TikTok 22,4M, Reddit 6,1M (+46%). Audience di piattaforma, non opportunità garantita per un piccolo. TikTok/Reels/Shorts sono scoperta; YouTube lungo è archivio, ricerca e fiducia.</p><p class="src"><a href="https://vincos.it/2025/11/29/social-media-in-italia-2024-2025/">vincos.it</a></p></div>
+    <div class="card force"><div class="big-num">~35M</div><h3>WhatsApp in Italia, Telegram di nicchia</h3><p>WhatsApp ~35M utenti attivi mensili (sintesi Digital Report 2025, fonte secondaria); le stime Telegram Italia variano molto (15–18M in fonti discordanti): solo ordini di grandezza. Telegram è perfetto per fan hardcore e notifiche, pessimo per scoperta e monetizzazione; la newsletter email è l'unico asset davvero proprietario ed esportabile.</p><p class="src">Ordini di grandezza da fonti secondarie, dicembre 2026</p></div>
+  </div>
+  <p class="small" style="margin-top:16px"><span class="tag inf">Inferenza</span> Le query più colpite dall'AI sono proprio «quando esce, cast, trama, finale spiegato, post-credit, dove vederlo, voto recensione» quando la risposta è riassumibile. Restano difendibili: esperienza diretta (ho visto/giocato in anteprima), giudizio firmato, dati aggiornati e strutturati, community, video con volto, strumenti interattivi. La recensione generica senza accesso né voce diventa contenuto per l'AI, non per il lettore. E l'AI abbassa a quasi zero il costo di tradurre news: il prezzo di quel lavoro tende a zero, sale il valore di verificare, curare spoiler, organizzare eventi, possedere dati e community.</p>
+</section>
+
+<!-- 4 ECONOMIA -->
+<section id="economia">
+  <div class="sec-head"><span class="sec-num">04</span><h2>L'economia, senza illusioni</h2></div>
+  <p class="sec-sub">La monetizzazione realistica di nerdalquadrato oggi è da <strong>copertura costi + piccolo extra</strong>, non da stipendi. Muovi le leve: il calcolatore usa solo le formule e le tariffe della ricerca. <span class="tag inf">Calcolo su ipotesi</span> — non è una previsione di ricavo.</p>
+  <div class="calc">
+    <div class="card">
+      <div class="slider-row"><label>Pageview mensili del sito <output id="o-pv">30.000</output></label>
+        <input type="range" id="i-pv" min="5000" max="1000000" step="5000" value="30000" aria-label="Pageview mensili"></div>
+      <div class="slider-row"><label>RPM display ipotetico (€ / 1.000 pageview) <output id="o-rpm">€5</output></label>
+        <input type="range" id="i-rpm" min="3" max="8" step="0.5" value="5" aria-label="RPM display"></div>
+      <div class="slider-row"><label>Sostenitori ricorrenti (€5 netti/mese ciascuno) <output id="o-mem">100</output></label>
+        <input type="range" id="i-mem" min="0" max="2000" step="10" value="100" aria-label="Sostenitori ricorrenti"></div>
+      <div class="slider-row"><label>Giochi venduti via affiliazione al mese (€70, commissione 1%) <output id="o-aff">100</output></label>
+        <input type="range" id="i-aff" min="0" max="5000" step="50" value="100" aria-label="Giochi venduti via affiliazione"></div>
+      <p class="small">Tariffe dalla ricerca: Amazon.it videogiochi/console <strong>1%</strong>, libri 5%, «altre categorie» 3% (tabella letta a novembre 2026 da fonti secondarie) <span class="src"><a href="https://overdogsagency.com/amazon-influencer/">overdogsagency.com</a></span>. Un gioco da €70 rende ~€0,70. YouTube: RPM intrattenimento Italia stimato da fonti commerciali €0,50–2,00 per 1.000 view, Shorts centesimi <span class="src"><a href="https://www.24hlive.it/quanto-si-guadagna-youtube-guida-monetizzazione/">24hlive.it</a> (stime non ufficiali)</span>: 100 mila view/mese di video lungo ≈ €50–200 di ads.</p>
+    </div>
+    <div class="calc-out" aria-live="polite">
+      <div class="row"><span>Display</span><b id="r-display">€150/mese</b></div>
+      <div class="row"><span>Membership / sostegno</span><b id="r-mem">€500/mese</b></div>
+      <div class="row"><span>Affiliazione giochi</span><b id="r-aff">€70/mese</b></div>
+      <div class="row total"><span>Totale lordo stimato</span><b id="r-total">€720/mese</b></div>
+      <p class="note" id="r-note"></p>
+      <p class="note">Riferimenti: con 30 mila pageview e RPM €3–8 il display vale ~€90–240/mese lordi: copre l'hosting, non le persone. Una mini-redazione professionale (1 coordinatore + 2 collaboratori + video part-time) supera facilmente <strong>€4.000–8.000/mese</strong> <span class="tag inf">Inferenza</span>: a RPM €5 servirebbero 0,8–1,6 milioni di pageview/mese, oppure 800–1.600 paganti ricorrenti a €5 netti. È questo il salto tra hobby serio e media business.</p>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">Display in calo</h3><p class="small">Pubblicità internet Italia 6,2 miliardi nel 2025, 83% ai grandi operatori internazionali; programmatic degli editori italiani clienti Pubstack: ricavi −6% nel 2025, prezzo per mille impressioni −5,65% <span class="src"><a href="https://iod21.com/domande-difficili/pubblicita-online-italia">iod21.com</a></span>.</p></div>
+    <div class="card"><h3 style="margin-top:0">Dove spende la community</h3><p class="small">Lucca Comics &amp; Games 2025: oltre <strong>280 mila biglietti</strong> ufficiali <span class="src"><a href="https://lucca2025.luccacomicsandgames.com/it/news/lc-and-g25-la-capitale-mondiale-della-creativita-e-della-cultura-dell-immaginazione">lucca2025.luccacomicsandgames.com</a></span>. Un piccolo non organizza Lucca, ma può fare meetup, quiz, proiezioni, panel, copertura sponsorizzata, merch limitato.</p></div>
+    <div class="card"><h3 style="margin-top:0">Si paga la voce, non la news</h3><p class="small">La newsletter <em>Vale Tutto</em> avrebbe fatturato ~1,77 milioni nel 2025 con abbonamenti a €7/mese <span class="src"><a href="https://newsroom24.it/notizia/2026/05/21/vale-tutto-la-newsletter-di-selvaggia-lucarelli-ha-fatturato-quasi-1-8-milioni-di-euro-nel-2025">newsroom24.it</a></span>. <strong>Non è un benchmark nerd</strong> (celebrità preesistente + inchiesta/opinione), ma dimostra che si paga per fiducia e voce. Per nerdalquadrato: obiettivo 100–300 sostenitori ricorrenti prima di parlare di business.</p></div>
+  </div>
+</section>
+
+<!-- 5 STRATEGIA -->
+<section id="strategia">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Cosa fare, cosa non fare</h2></div>
+  <p class="sec-sub">Posizionamenti difendibili per un piccolo team: <strong>franchise companion</strong> (timeline, ordine di visione, spoiler club), <strong>scelta guidata</strong> («cosa guardo/gioco questa settimana?»), <strong>spiegazione</strong> (finale, post-credit, lore), <strong>Italia nerd reale</strong> (sale, fiere, fumetterie, doppiaggio, prezzi), <strong>recensioni viste/giocate davvero</strong>, <strong>rituali di community</strong> (pronostici, rewatch, quiz). Trappole: news generaliste 24/7, leak senza verifica, un canale per ogni franchise, paywall, shop generalista, comprare follower.</p>
+
+  <div class="dd">
+    <div class="card"><h3>Fare</h3><ul>
+      <li>Restringere a 3 pilastri editoriali</li>
+      <li>Un digest curato invece di ~27 notifiche al giorno</li>
+      <li>Volti e firme, non solo logo</li>
+      <li>Pagine evergreen aggiornate: timeline, calendari, ordini di visione</li>
+      <li>Email e WhatsApp come canali proprietari di riserva</li>
+      <li>Media kit trasparente con reach reale, disclosure sempre</li>
+      <li>Calendario intorno alle uscite; partnership con fiere, cinema, fumetterie</li>
+      <li>Misurare reach, click utili, conversioni</li>
+    </ul></div>
+    <div class="card no"><h3>Non fare</h3><ul>
+      <li>Aprire un canale nuovo per ogni IP</li>
+      <li>Tradurre tutto ciò che esce</li>
+      <li>Promettere professionalità senza struttura</li>
+      <li>Vendere «post» senza reach dimostrata</li>
+      <li>Usare l'AI per recensioni di cose non viste/giocate</li>
+      <li>Nascondere affiliazioni e sponsor</li>
+      <li>Aprire Discord, podcast e shop insieme</li>
+      <li>Paywall su news commodity</li>
+    </ul></div>
+    <div class="card stop"><h3>Smettere</h3><ul>
+      <li>Duplicare la stessa news su più canali</li>
+      <li>Rimandare alla home generica invece che a una pagina specifica</li>
+      <li>Pubblicare compleanni e filler a raffica se abbassano la reach</li>
+      <li>Tenere account dormienti come vetrina</li>
+      <li>Dichiarare «nessun lucro» mentre si incassa senza trasparenza</li>
+      <li>Contare i post pubblicati come se fossero valore</li>
+    </ul></div>
+  </div>
+
+  <h3 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.4rem;margin:36px 0 14px">I 3 pilastri</h3>
+  <div class="grid3">
+    <div class="card pillar"><div class="n">1</div><h3>Cinecomics / franchise companion</h3><p class="small">Marvel, DC, Star Wars in un unico desk: timeline, ordine di visione, «prima/dopo», spoiler club, calendari, recap per chi rientra. Fumetti dentro il pilastro.</p></div>
+    <div class="card pillar"><div class="n">2</div><h3>Cinema &amp; serie: scelta e spiegazione</h3><p class="small">Cosa guardare, recensione firmata, finale e post-credit spiegati, «vale il biglietto?». Il gusto riconoscibile è il prodotto.</p></div>
+    <div class="card pillar"><div class="n">3</div><h3>Videogiochi giocati</h3><p class="small">Recensioni, guide brevi, offerte utili e verificate. Tecnologia solo se collegata a setup/gaming; MonsterVerse e Poster come rubriche, non canali da alimentare.</p></div>
+  </div>
+
+  <h3 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.4rem;margin:36px 0 4px">Stack di distribuzione 2027</h3>
+  <p class="small" style="margin:0 0 6px">Il sito non è un giornale: è una <strong>biblioteca utile</strong> — timeline, calendari, guide, recensioni firmate, landing newsletter/membership, media kit. Ogni post social punta a una pagina specifica o a un'azione: iscriviti, vota, entra nel gruppo spoiler.</p>
+  <div class="stack">
+    <div><span class="role">Casa quotidiana</span><h4>Telegram</h4><p>Canali + gruppi, ma curati: digest, non megafono. Max 5–8 post curati sul canale principale, eccezioni breaking.</p></div>
+    <div><span class="role">Asset proprietario</span><h4>Newsletter email</h4><p>Settimanale, esportabile, indipendente dalle piattaforme. L'assicurazione contro ogni algoritmo.</p></div>
+    <div><span class="role">Digest mainstream</span><h4>WhatsApp Channel</h4><p>Massimo 1 post al giorno: il meglio, per chi non vive su Telegram.</p></div>
+    <div><span class="role">Scoperta</span><h4>TikTok / Reels / Shorts</h4><p>Lo stesso video verticale con volto: spiegazione o opinione in 45–90 secondi, mai news letta.</p></div>
+    <div><span class="role">Archivio e fiducia</span><h4>YouTube lungo</h4><p>1–2 video a settimana: finale spiegato, recensioni, analisi. Dove restano ricerca ed evergreen.</p></div>
+    <div><span class="role">Identità visiva</span><h4>Instagram</h4><p>Un account principale con formato forte (+ Marvel solo se i dati lo giustificano), non tre account piccoli.</p></div>
+    <div><span class="role">Biblioteca utile</span><h4>Sito</h4><p>Schede, guide, SEO evergreen, conversione a newsletter e membership.</p></div>
+    <div><span class="role">Presidio</span><h4>X / Facebook</h4><p>Riciclo e presidio del nome. Discord solo se i gruppi Telegram traboccano.</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">Monetizzazione, in ordine di priorità</h3>
+      <ol style="margin:6px 0;padding-left:20px">
+        <li style="margin:6px 0">Membership/donazioni con benefit di community</li>
+        <li style="margin:6px 0">Affiliazioni utili e trasparenti (guide regali, edizioni fisiche, fumetti, hardware)</li>
+        <li style="margin:6px 0">Micro-sponsor e branded di nicchia: cinema, fumetterie, convention, editori e giochi indie</li>
+        <li style="margin:6px 0">Eventi, meetup, merch limitato con preordini</li>
+        <li style="margin:6px 0">Servizi di produzione/consulenza, se nasce domanda</li>
+        <li style="margin:6px 0">Display residuale</li>
+      </ol>
+      <p class="small">Team minimo: coordinatore editoriale, responsabile community/moderazione, 2–3 autori verticali, 1 video creator/editor, 1 persona partnership part-time. Volontari con turni, tetto ore e backup: niente eroi indispensabili.</p>
+    </div>
+    <div class="kpi" style="grid-template-columns:1fr">
+      <div class="card"><h3 style="margin-top:0;color:var(--green)">KPI da guardare</h3>
+        <ul><li>Reach mediana per post e view/iscritto</li><li>Click utili, crescita email/WhatsApp</li><li>Membri attivi nei gruppi, retention a 30 giorni</li><li>Completion dei video e iscritti da video</li><li>Sostenitori ricorrenti, ricavi per canale</li><li>Ore volontarie per output (sostenibilità)</li></ul></div>
+      <div class="card"><h3 style="margin-top:0;color:var(--red)">Vanity da ignorare</h3>
+        <ul><li>Follower sommati tra canali</li><li>Numero di post pubblicati</li><li>Like isolati, visite stimate da terzi</li><li>«Siamo ovunque»</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 SCENARI -->
+<section id="scenari">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Scenari, roadmap, criteri di stop</h2></div>
+  <p class="sec-sub">Raccomandazione: <strong>scenario A ora, con opzione B dopo 6 mesi di dati</strong>. Lo scenario C solo se sponsor o ricavi ricorrenti coprono almeno 6 mesi di costi. La priorità non è «diventare Everyeye», ma trasformare circa ventimila iscrizioni Telegram lorde e duplicate in una community misurabile, contattabile fuori Telegram e disposta a sostenere poche cose giuste.</p>
+
+  <div class="scen-btns" role="group" aria-label="Scenari strategici">
+    <button class="scen-btn" data-scen="a" aria-pressed="true"><span class="letter">A</span><span class="rec-badge">Raccomandato</span><h3>Community verticale snella</h3><p>10–20 ore/settimana coordinate</p></button>
+    <button class="scen-btn" data-scen="b" aria-pressed="false"><span class="letter">B</span><h3>Creator-media / studio</h3><p>25–40 ore/settimana + attrezzatura</p></button>
+    <button class="scen-btn" data-scen="c" aria-pressed="false"><span class="letter">C</span><h3>Professionalizzazione</h3><p>Full-time più team, costi fissi veri</p></button>
+  </div>
+  <div class="card" id="scen-detail" aria-live="polite"></div>
+
+  <h3 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.4rem;margin:36px 0 14px">Roadmap 90 giorni</h3>
+  <div class="road">
+    <div><span class="when">Giorni 1–15</span><ul><li>Audit degli analytics reali: reach Telegram, Search Console/GA, social</li><li>Decidere pilastri e canali da congelare</li><li>Policy disclosure, spoiler, uso AI</li><li>Media kit interno e obiettivi numerici</li></ul></div>
+    <div><span class="when">Giorni 16–30</span><ul><li>Nuovo digest Telegram: max 5–8 post curati/canale principale</li><li>Link specifici, mai home generica</li><li>Lancio newsletter settimanale e WhatsApp digest</li><li>Landing membership/Ko-Fi con benefit chiari</li></ul></div>
+    <div><span class="when">Giorni 31–60</span><ul><li>3 video brevi/settimana con volto + 1 YouTube lungo/settimana</li><li>Aggiornare 10 pagine evergreen: timeline, ordini, calendari</li><li>Piano editoriale Instagram unico</li></ul></div>
+    <div><span class="when">Giorni 61–90</span><ul><li>10 contatti sponsor/partnership: cinema, fumetterie, fiere, indie</li><li>1 evento online o meetup</li><li>Report di trasparenza alla community</li><li>Decisione go/no-go sullo scenario B</li></ul></div>
+  </div>
+
+  <h3 style="font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.4rem;margin:36px 0 14px">Roadmap 12 mesi</h3>
+  <div class="road" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div><span class="when">Mesi 4–6</span><ul><li>Rubriche fisse; podcast/live solo se il video funziona</li><li>Accesso stampa mirato, offerte affiliazione curate</li><li>Primo merch/drop limitato solo con preordini</li></ul></div>
+    <div><span class="when">Mesi 7–9</span><ul><li>Copertura fiere con pacchetti sponsor</li><li>Serie video evergreen, database leggero franchise</li><li>Membership con extra di community, non paywall sulle news</li></ul></div>
+    <div><span class="when">Mesi 10–12</span><ul><li>Valutare struttura giuridica/fiscale con un professionista se i ricavi sono ricorrenti</li><li>Eventuale commerciale part-time</li><li>Piano 2028 basato su margine e retention, non follower</li></ul></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card kill"><h3 style="margin-top:0">Criteri kill / pivot <span class="tag inf">Soglie da tarare sui dati reali</span></h3>
+      <ul class="tight">
+        <li>Dopo 90 giorni reach mediana Telegram ferma e click/email quasi zero → <strong>pivot</strong> da news a digest+community, tagliare i canali deboli.</li>
+        <li>Dopo 6 mesi video con volto senza iscritti/retention superiori ai post grafici → fermare la produzione pesante.</li>
+        <li>Dopo 6 mesi sostenitori ricorrenti &lt;50 e nessuno sponsor → dichiararlo hobby, ridurre le ore, niente costi fissi.</li>
+        <li>Un canale che richiede &gt;30% delle ore e produce &lt;10% di reach/conversioni → congelarlo.</li>
+        <li>Ricavi che coprono costi + fondo 3 mesi per 6 mesi consecutivi → valutare lo scenario C; altrimenti non assumere né indebitarsi.</li>
+        <li>Kill totale solo se community inattiva, volontari esauriti, nessun asset trasferibile: archiviare il sito, tenere i gruppi, chiudere con trasparenza.</li>
+      </ul>
+    </div>
+    <div class="card"><h3 style="margin-top:0">A quali condizioni ha senso</h3>
+      <ul class="tight">
+        <li><strong>Hobby/community:</strong> costi quasi zero, volontari con turni sostenibili, regole spoiler/moderazione. Indicatore: retention e ore sostenibili.</li>
+        <li><strong>Media business:</strong> audience proprietaria, ricavi diversificati sopra i costi per 6 mesi, vendite sponsor, referente commerciale. Indicatore: margine mensile.</li>
+        <li><strong>Asset per altri ricavi:</strong> la community alimenta eventi, produzione video, consulenza, affiliazioni, meetup. Indicatore: lead, biglietti, vendite attribuite.</li>
+      </ul>
+      <h3>Domande aperte <span class="tag nv">Non verificabile pubblicamente</span></h3>
+      <ul class="tight">
+        <li>Traffico reale, sorgenti e conversioni di nerdalquadrato.it; ricavi display/Ko-Fi/affiliazioni; costi e staff effettivo; forma giuridica e registrazione testata.</li>
+        <li>Follower aggiornati dicembre 2026 di Instagram @nerdalquadrato/@newsmarvelitaly, TikTok, Facebook, iscritti YouTube; audience unica deduplicata del network.</li>
+        <li>Ricavi, contratti sponsor e accesso stampa formale di nerdalquadrato e dei competitor.</li>
+        <li>CPM/RPM reali italiani per la nicchia nerd: le fonti pubbliche sono commerciali e indicative.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="fonti">
+  <div class="wrap">
+    <h2>Fonti</h2>
+    <p style="margin-top:0;max-width:75ch">Ricerca svolta il 12 dicembre 2026. «Verificato live» solo dove indicato nel testo; il resto è testo indicizzato letto tramite indice web. I numeri di audience sono stime di terzi o dichiarazioni degli editori, con data e strumento indicati accanto a ciascun valore.</p>
+    <ul>
+      <li>NerdAlQuadrato — <a href="https://www.nerdalquadrato.it/chi-siamo/">Chi siamo</a> · <a href="https://www.nerdalquadrato.it/come-entrare-nello-staff/">Staff</a> (verificato live)</li>
+      <li>Telegram — <a href="https://t.me/s/nerdalquadrato">hub</a> · <a href="https://t.me/s/NewsMarvelIt">Marvel</a> · <a href="https://t.me/s/DCNewsItaly">DC</a> · <a href="https://t.me/s/NewsCinemaItaly">Cinema</a> · <a href="https://t.me/s/VideoGamesItaliaNews">VideoGames</a> · <a href="https://t.me/s/NewsStarWarsItaly">Star Wars</a></li>
+      <li>Audience Telegram (terzi) — <a href="https://telegramindex.org/view/newsmarvelit">telegramindex.org</a> · <a href="https://chatcrawler.app/c/t/movies?lang=it">chatcrawler.app</a> · <a href="https://trigram.site/en/analytics/dcnewsitaly">trigram.site</a> · <a href="https://telegram.exposed/c/1332028680-videogames-news-italy">telegram.exposed</a></li>
+      <li>Traffico nerdalquadrato (stima) — <a href="https://hypestat.com/info/nerdalquadrato.it">hypestat.com</a></li>
+      <li>Lega Nerd — <a href="https://www.ipse.com/webzit/webcom.html">ipse.com</a> · <a href="https://www.semrush.com/website/leganerd.com/overview/">semrush.com</a></li>
+      <li>NerdMovieProductions — <a href="https://nerdmovieproductions.it/news/">sito</a> · <a href="https://app.thoughtleaders.io/youtube/nerdmovieproducti0ns">thoughtleaders.io</a> · <a href="https://hypestat.com/compare/nerdmovieproductions.it/movieplayer.it">hypestat.com</a></li>
+      <li>Movieplayer — <a href="https://it.wikipedia.org/wiki/Movieplayer">Wikipedia</a> · <a href="https://www.netaddiction.it/news/movieplayer-it-raddoppia-gli-accessi-crescita-record-del-100/">netaddiction.it</a> · <a href="https://www.similarweb.com/it/website/movieplayer.it/vs/badtaste.it/">similarweb.com</a></li>
+      <li>Everyeye — <a href="https://it.wikipedia.org/wiki/Everyeye.it">Wikipedia</a> · <a href="https://hidedesign.it/">hidedesign.it</a> · <a href="https://www.similarweb.com/website/everyeye.it/">similarweb.com</a> · <a href="http://subranks.com/youtube/everyeye">subranks.com</a></li>
+      <li>Altri progetti — <a href="https://it.wikipedia.org/wiki/MYmovies">MYmovies</a> · <a href="https://it.wikipedia.org/wiki/Comingsoon.it">ComingSoon</a> · <a href="https://www.semrush.com/website/badtaste.it/overview/">BadTaste (Semrush)</a> · <a href="https://it.wikipedia.org/wiki/AnimeClick.it">AnimeClick</a> · <a href="https://akta.pro/company-profiles/0022f8m/multiplayer-it">Multiplayer.it</a> · <a href="https://akta.pro/company-profiles/002z687/spaziogames">SpazioGames</a> · <a href="https://www.3labs.it/case-history/">3Labs</a></li>
+      <li>Search, AI, social — <a href="https://www.politics.ox.ac.uk/news/news-publishers-expect-search-traffic-fall-more-40-next-three-years-new-risj-report-finds">Reuters Institute / Oxford</a> · <a href="https://wpengine.com/blog/ai-overviews-impacting-publishers/">Pew via WP Engine</a> · <a href="https://www.roccobalzama.it/blog/zero-click-ai-overviews-traffico.html">roccobalzama.it</a> · <a href="https://masterx.iulm.it/today/digital-news-report/">Digital News Report Italia</a> · <a href="https://vincos.it/2025/11/29/social-media-in-italia-2024-2025/">vincos.it</a></li>
+      <li>Monetizzazione e costi — <a href="https://iod21.com/domande-difficili/pubblicita-online-italia">iod21.com</a> · <a href="https://overdogsagency.com/amazon-influencer/">overdogsagency.com</a> · <a href="https://www.24hlive.it/quanto-si-guadagna-youtube-guida-monetizzazione/">24hlive.it</a> · <a href="https://lucca2025.luccacomicsandgames.com/it/news/lc-and-g25-la-capitale-mondiale-della-creativita-e-della-cultura-dell-immaginazione">Lucca Comics &amp; Games 2025</a> · <a href="https://www.partitaiva.it/quanto-guadagna-giornalista/">partitaiva.it</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+var fmt=function(n){return n.toLocaleString('it-IT')};
+
+/* Telegram bars */
+var tg=[
+ {name:'Marvel News Italy',handle:'@NewsMarvelIt',val:8980,cls:'red',note:'Asset principale. Campagna spoiler-free su Avengers: Doomsday con gruppo spoiler separato. Fonte: telegramindex.org, aggiornato ~9/12/2026.'},
+ {name:'VideoGames News Italy',handle:'@VideoGamesItaliaNews',val:3470,cls:'',note:'~429 view/post, ~8 post/giorno, reazioni ~1–7/post. Nicchia più monetizzabile ma affiliazione bassa. Fonte: telegram.exposed, controllo 6/12/2026.'},
+ {name:'Cinema News Italy',handle:'@NewsCinemaItaly',val:3211,cls:'',note:'820 post/30 giorni (~27/giorno), reach 512, ER 15,9% secondo chatcrawler.app (11/12/2026); reazioni spesso 1–10/post. Rischio rumore/notifiche.'},
+ {name:'DC News Italy',handle:'@DCNewsItaly',val:2742,cls:'',note:'244–258 post/30 giorni, reach 88–99, ER 3,2–3,6% (chatcrawler.app, 11/12/2026). Conflitto: Trigram dava 2.760 iscritti al 28/10/2026 ma reach 548 ed ER 19,86%. Metriche terze incoerenti.'},
+ {name:'Star Wars News Italy',handle:'@NewsStarWarsItaly',val:1160,cls:'yellow',note:'Fonte tglink, data incerta/autunnale. Reazioni ~3–9/post. Verticale di passione, scala minore.'}
+];
+document.getElementById('tg-bars').innerHTML=tg.map(function(c){
+ return '<div class="bar-row"><div class="bar-label">'+c.name+'<span>'+c.handle+'</span></div>'+
+ '<div class="bar-track"><div class="bar-fill '+c.cls+'" style="width:'+Math.round(c.val/8980*100)+'%"></div></div>'+
+ '<div class="bar-val">'+fmt(c.val)+'</div><div class="bar-note">'+c.note+'</div></div>';
+}).join('')+'<p class="small">MonsterVerse, Poster, Offerte e hub: conteggi affidabili recenti <span class="tag nv">Non verificabile</span>. Poster in alta qualità e offerte Amazon sono dichiarati in Chi siamo: i poster sono utilità condivisibile, le offerte vanno separate editorialmente.</p>';
+
+/* Scale bars (log) */
+var scale=[
+ {name:'Everyeye',val:7300000,label:'7,3M',cls:'red',note:'Similarweb, aprile 2026'},
+ {name:'Movieplayer',val:3400000,label:'3,4M',cls:'red',note:'Similarweb, marzo 2026'},
+ {name:'BadTaste',val:1150000,label:'1,15M',cls:'yellow',note:'Semrush, novembre 2026'},
+ {name:'Lega Nerd',val:54550,label:'54,6 mila',cls:'',note:'Semrush, novembre 2026 (ott. 76,7 mila; set. 38,6 mila)'},
+ {name:'NerdMovieProductions (sito)',val:20600,label:'20,6 mila',cls:'',note:'HypeStat, crawl ~luglio 2026 — il valore è YouTube, non il sito'},
+ {name:'Nerdalquadrato (sito)',val:10000,label:'5–15 mila',cls:'green',note:'Range prudente da HypeStat/SimilarWeb/Semrush, stime vecchie e divergenti'}
+];
+document.getElementById('scale-bars').innerHTML=scale.map(function(c){
+ var w=Math.round((Math.log10(c.val)-3.5)/3.5*100);
+ return '<div class="bar-row"><div class="bar-label">'+c.name+'<span>'+c.note+'</span></div>'+
+ '<div class="bar-track"><div class="bar-fill '+c.cls+'" style="width:'+w+'%"></div></div>'+
+ '<div class="bar-val">'+c.label+'</div></div>';
+}).join('');
+
+/* Competitors */
+var comps=[
+ {id:'leganerd',cat:'verticale',name:'Lega Nerd',model:'Magazine SEO ex-community · gruppo NetAddiction',focus:'Cultura nerd/geek allargata a scienza, tech, curiosità',strong:'Sito e brand storico',
+  storia:'Creato nel 2009 da Antonio Moro come community/social magazine basato su crowdsourcing; dal novembre 2013 nel gruppo NetAddiction; Moro lo ha diretto fino a fine 2021. Nel racconto del fondatore, vendita al gruppo nel 2019.',
+  audience:'Semrush: 54,55 mila visite a novembre 2026 (ottobre 76,66; settembre 38,64), Italia 92,4%, Google organic 39,0%, diretto 26,7% (aggiornato 11/12/2026). Instagram @leganerdgram 26 mila follower nei post marzo–aprile 2026. I vecchi numeri NetAddiction sono media-kit storici, non attuali.',
+  monet:'Display/SEO, possibile e-commerce/affiliazioni di gruppo. Ricavi attuali non verificabili.',
+  forze:'Brand storico e archivio SEO. Debolezze: identità diluita in magazine di curiosità, fondatore uscito, traffico stimato ormai da medio-piccolo sito.',
+  lesson:'Il crowdsourcing scala solo con moderazione e incentivi; allargarsi a «tutto ciò che è curioso» distrugge il posizionamento. Non copiare la rincorsa SEO generalista.'},
+ {id:'nmp',cat:'creator',name:'NerdMovieProductions',model:'Creator-led · Andrea Bellusci',focus:'Cinecomics: analisi, easter egg, finale e post-credit spiegati',strong:'YouTube, ~169 mila iscritti',
+  storia:'Il progetto corretto è NerdMovieProductions (plurale), di Andrea Bellusci: sito attivo con news/recensioni fino all’11/12/2026, canale YouTube attivo dal 2012. Non risulta un comparabile italiano distinto chiamato «Nerd Movie Production» singolare.',
+  audience:'~169 mila iscritti YouTube, oltre 62 milioni di view totali, oltre 1.500 video (thoughtleaders.io, crawl fine novembre 2026). Sito ~20,6 mila visite/mese in stima HypeStat vecchia (crawl ~luglio 2026): piccolo come nerdalquadrato, il valore è YouTube/persona.',
+  monet:'YouTube, Twitch, TikTok, Instagram, Telegram offerte/gruppo, podcast HeroesNoMore, codici sconto, eventi. Ricavi/sponsor non verificabili.',
+  forze:'Fiducia personale, formati cercati dopo l’uscita (finale spiegato), velocità sui franchise. Debolezze: dipendenza da una persona, rischio copyright/clip, leak/speculazione.',
+  lesson:'Un piccolo può battere un portale su un formato proprietario con volto. Non copiare leak non verificati né la dipendenza totale da Marvel.'},
+ {id:'movieplayer',cat:'portale',name:'Movieplayer',model:'Portale di gruppo · NetAddiction',focus:'Cinema, serie, database schede, dove vederlo, guida TV',strong:'Sito SEO/utilità',
+  storia:'Lanciato a giugno 2008 da Luca Liguori (fusione con il canale cinema di Multiplayer); proprietario NetAddiction S.r.l., gruppo nativo digitale dal 1999 con concessionaria interna.',
+  audience:'Dichiarato/Comscore riportato: 4,5 milioni utenti unici e 9 milioni pagine viste (Comscore maggio 2023, comunicato NetAddiction 18/07/2023). Similarweb: ~3,4 milioni visite a marzo 2026. Instagram @movieplayer_it 39 mila follower a gennaio 2026.',
+  monet:'Display diretto/programmatic, branded content, partnership streaming/distributori, video. Split ricavi non verificabile.',
+  forze:'Database e intent «dove lo vedo / cast / trama» difendono meglio della news; scala e accesso stampa. Debolezze: esperienza carica di ads, poca community, dipendenza SEO/Discover.',
+  lesson:'Costruire schede utili e aggiornate. Non copiare il database enciclopedico totale né il volume di news.'},
+ {id:'everyeye',cat:'portale',name:'Everyeye',model:'Editore multi-verticale + agenzia · HideDesign',focus:'Videogiochi, cinema, serie, anime/manga, tech, auto',strong:'Sito + video + live',
+  storia:'Nato 23–24 maggio 2000 da Simone De Marzo e Domenico Panebianco; proprietario HideDesign S.r.l., che si dichiara casa editrice + agenzia di comunicazione + service creativo.',
+  audience:'Dichiarato senza data chiara: 13 milioni utenti unici mensili, 38 milioni pagine viste, YouTube 385 mila, TikTok 130 mila, Twitch 135 mila (hidedesign.it). Similarweb: 7,3 milioni visite aprile 2026; YouTube principale ~363 mila iscritti al 12/12/2026. Non sommare dichiarati e stimati: perimetri diversi.',
+  monet:'Ads, branded/native, sponsor eventi/live, affiliazioni, agenzia/servizi creativi del gruppo. Il vantaggio vero è vendere campagne cross-canale, non il CPM display.',
+  forze:'Scala, redazioni verticali, accesso publisher, live, community storica. Debolezze: costi fissi alti, esposizione SEO/AI, brand generalista.',
+  lesson:'Verticali con responsabili, live/eventi, pacchetti sponsor. Non copiare volume, organico, copertura totale.'},
+ {id:'mymovies',cat:'portale',name:'MYmovies / ComingSoon',model:'Database e portali cinema',focus:'Programmazione sale, schede, streaming, box office',strong:'Dati e programmazione',
+  storia:'MYmovies (Mo-Net, controllo GEDI 83% dal 2016 secondo Wikipedia): database, programmazione sale, recensioni utenti, fornitore di contenuti per editori. ComingSoon.it: testata Anicaflash dal 1999/2001, database, streaming, box office, festival/anteprime.',
+  audience:'Non riportata qui con una stima confrontabile: sono macchine da milioni, fuori scala per un piccolo.',
+  monet:'Ads, dati e distribuzione B2B (MYmovies), utilità + giornalismo (ComingSoon).',
+  forze:'Utilità B2C/B2B e dati proprietari. Limite per un piccolo: irriproducibili.',
+  lesson:'L’utilità strutturata (calendari, schede, «dove e quando») è difendibile anche in miniatura; il database totale no.'},
+ {id:'badtaste',cat:'portale',name:'BadTaste',model:'Magazine critico rilanciato',focus:'Cinema e serie con voce editoriale',strong:'Sito e brand',
+  storia:'Rilanciato il 1/12/2025 dopo un anno di silenzio, con nuova proprietà e mix di autori storici e nuovi; Instagram 26 mila follower.',
+  audience:'Semrush: 1,15 milioni di visite a novembre 2026 (aggiornato 11/12/2026).',
+  monet:'Modello magazine: ads e contenuti; dettagli non verificabili qui.',
+  forze:'Voce editoriale e brand forte. Limite: per risorgere servono proprietà, capitale e autori.',
+  lesson:'Un brand editoriale forte può risorgere, ma non gratis: senza capitale e firme, la nostalgia non basta.'},
+ {id:'gaming',cat:'gaming',name:'Multiplayer / SpazioGames / IGN Italia',model:'Testate videogiochi di gruppo o brand globale',focus:'News, recensioni con embargo, guide, video/live',strong:'Sito, video, SEO',
+  storia:'Multiplayer.it (NetAddiction): quotidiano gaming con video/live e abbonamento Plus €2,99/mese o €19,99/anno secondo profilo terzo. SpazioGames (3Labs, dal 2008) con sezione CulturaPOP; archivio dichiarato da terzi di 181 mila news e 11.500 recensioni. IGN Italia: brand globale localizzato.',
+  audience:'Audience italiana separata affidabile di IGN Italia non verificabile qui: non usarla come benchmark numerico.',
+  monet:'Ads + affiliazioni; Multiplayer testa un micro-abbonamento ad-free, non un paywall sui contenuti. I gruppi multi-verticale vendono campagne (case history 3Labs con Disney+, Nexo/Yamato).',
+  forze:'Embargo, guide, barriera SEO dell’archivio. Limite: volume e costi da redazione vera.',
+  lesson:'Anche un grande testa il micro-abbonamento ad-free invece del paywall. Un piccolo compete su giochi giocati davvero e nicchie, non sul volume.'},
+ {id:'animeclick',cat:'verticale',name:'AnimeClick',model:'Associazione culturale / community',focus:'Anime e manga: database, fiere, media partner',strong:'Database e fiere',
+  storia:'Dal 1998/1999, associazione culturale New Type Media ETS, non commerciale, database anime/manga, media partner di fiere. È il modello amatoriale-associativo più vicino a nerdalquadrato e più longevo.',
+  audience:'Non riportata con stime confrontabili; il valore è nicchia, fiducia e longevità.',
+  monet:'Modello non commerciale: monetizzazione limitata per scelta.',
+  forze:'Nicchia chiara + database + eventi = longevità. Limite: tetto economico basso.',
+  lesson:'L’amatoriale longevo esiste, ma con nicchia stretta, database utile e presenza agli eventi — non con news generaliste.'},
+ {id:'hallofseries',cat:'verticale',name:'Hall of Series',model:'Social-first + servizio di scelta',focus:'Serie TV: raccomandazione personalizzata «Discover»',strong:'Facebook/Instagram + Discover',
+  storia:'Serie TV con prodotto «Discover» di raccomandazione personalizzata/abbonamento e contatto WhatsApp. Instagram 86 mila e Facebook 500 mila follower a novembre 2026 (post indicizzati); attenzione: follower Facebook alti con like bassi in alcuni post = audience storica non necessariamente attiva.',
+  audience:'Vedi storia: numeri social dichiarati nei post, engagement irregolare.',
+  monet:'Abbonamento al servizio di raccomandazione, oltre ai social.',
+  forze:'Non vende news, vende scelta: «cosa guardo ora?». Tra i modelli più istruttivi per un piccolo.',
+  lesson:'La raccomandazione personalizzata è un prodotto; la news è una commodity. Costruire servizi di scelta, non megafoni.'},
+ {id:'nerdpool',cat:'verticale',name:'NerdPool',model:'Verticale pop di piccola scala',focus:'Pop culture, recensioni, social',strong:'Social (Facebook ~5,6 mila follower, nov 2026)',
+  storia:'Verticale pop con recensioni e social; Facebook circa 5,6 mila follower a novembre 2026.',
+  audience:'Comparabile a nerdalquadrato per scala, non per distribuzione: niente equivalente dei canali Telegram tematici.',
+  monet:'Non verificabile pubblicamente.',
+  forze:'Presidio di nicchia a costi bassi. Limite: distribuzione debole.',
+  lesson:'La scala piccola senza un canale di distribuzione abituale resta invisibile: è il vantaggio relativo di nerdalquadrato.'},
+ {id:'creator',cat:'creator',name:'Creator: Slim Dogs, Victorlaszlo88, Criticoni…',model:'Persona-media',focus:'Critica e divulgazione con volto, live, podcast, eventi',strong:'YouTube / live / podcast',
+  storia:'Critica/divulgazione con volto: Slim Dogs, Victorlaszlo88, Violetta Rocks, JTaz, Criticoni (~50 mila iscritti YouTube a giugno 2025 secondo fonte secondaria).',
+  audience:'Scale personali molto diverse; il punto non è il numero ma la fiducia nella persona.',
+  monet:'Ads video, sponsor, eventi, community: il video paga con sponsor/affiliazioni/community, non solo AdSense.',
+  forze:'Fiducia, eventi, sponsor di nicchia. Limiti: scala personale, burnout, dipendenza dall’algoritmo.',
+  lesson:'Personalità + formato + community battono il logo anonimo. È la direzione dello scenario B.'}
+];
+var grid=document.getElementById('comp-grid'),detail=document.getElementById('comp-detail');
+function renderComps(filter){
+ grid.innerHTML=comps.filter(function(c){return filter==='all'||c.cat===filter}).map(function(c){
+  return '<button class="comp" data-id="'+c.id+'" aria-pressed="false"><span class="model">'+c.model+'</span><h3>'+c.name+'</h3><p>'+c.focus+'</p><p class="strong">Canale forte: <b>'+c.strong+'</b></p></button>';
+ }).join('');
+ Array.prototype.forEach.call(grid.querySelectorAll('.comp'),function(b){
+  b.addEventListener('click',function(){showComp(b.getAttribute('data-id'))});
+ });
+}
+function showComp(id){
+ var c=comps.filter(function(x){return x.id===id})[0]; if(!c)return;
+ Array.prototype.forEach.call(grid.querySelectorAll('.comp'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-id')===id?'true':'false')});
+ detail.innerHTML='<span class="model mono" style="color:var(--red);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600">'+c.model+'</span><h3>'+c.name+'</h3><p class="small" style="margin:0">'+c.focus+' · Canale forte: <strong>'+c.strong+'</strong></p>'+
+ '<div class="detail-cols"><div><h4>Storia e posizionamento</h4><p>'+c.storia+'</p><h4>Audience</h4><p>'+c.audience+'</p></div>'+
+ '<div><h4>Monetizzazione visibile</h4><p>'+c.monet+'</p><h4>Forze e limiti</h4><p>'+c.forze+'</p></div></div>'+
+ '<div class="lesson"><b>Lezione per un piccolo:</b> '+c.lesson+'</div>';
+}
+renderComps('all');showComp('nmp');
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(ch){
+ ch.addEventListener('click',function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed','false')});
+  ch.setAttribute('aria-pressed','true');renderComps(ch.getAttribute('data-filter'));
+ });
+});
+
+/* Calculator */
+function calc(){
+ var pv=+document.getElementById('i-pv').value, rpm=+document.getElementById('i-rpm').value,
+     mem=+document.getElementById('i-mem').value, aff=+document.getElementById('i-aff').value;
+ document.getElementById('o-pv').textContent=fmt(pv);
+ document.getElementById('o-rpm').textContent='€'+rpm.toLocaleString('it-IT');
+ document.getElementById('o-mem').textContent=fmt(mem);
+ document.getElementById('o-aff').textContent=fmt(aff);
+ var d=pv/1000*rpm, m=mem*5, a=aff*0.70, t=d+m+a;
+ var eur=function(n){return '€'+fmt(Math.round(n))+'/mese'};
+ document.getElementById('r-display').textContent=eur(d);
+ document.getElementById('r-mem').textContent=eur(m);
+ document.getElementById('r-aff').textContent=eur(a);
+ document.getElementById('r-total').textContent=eur(t);
+ var note;
+ if(t<1000)note='Ordine di grandezza: copertura costi + piccolo extra. È la zona realistica di nerdalquadrato oggi, senza sponsor.';
+ else if(t<4000)note='Zona intermedia: può pagare collaborazioni e produzione leggera, non ancora una mini-redazione professionale (€4.000–8.000/mese).';
+ else if(t<8000)note='Entra nella fascia di una mini-redazione professionale (€4.000–8.000/mese): lo scenario C diventa discutibile solo se questi ricavi sono ricorrenti e diversificati.';
+ else note='Sopra la fascia mini-redazione: servirebbero traffico, sostenitori o vendite da progetto molto più grande di quello attuale. Verificare le ipotesi prima di crederci.';
+ document.getElementById('r-note').textContent=note;
+}
+['i-pv','i-rpm','i-mem','i-aff'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+
+/* Scenarios */
+var scen={
+ a:{title:'A · Community verticale snella',body:'Tagliare la dispersione, Telegram curato, un formato video con volti, sito-utilità, newsletter/WhatsApp, membership + affiliazioni + micro-sponsor.',
+    pro:'Sostenibile, usa l’asset esistente, costi bassi.',contro:'Crescita lenta, richiede disciplina editoriale vera.',impegno:'10–20 ore/settimana coordinate.',rischi:'Restare hobby senza ricavi se non si vende nulla alla community.'},
+ b:{title:'B · Creator-media / studio',body:'2–3 volti frontali, YouTube/TikTok come motore, podcast/live, eventi, produzione per terzi.',
+    pro:'Upside sponsor ed eventi, identità forte e riconoscibile.',contro:'Esposizione personale, produzione continua senza pause.',impegno:'25–40 ore/settimana, attrezzatura.',rischi:'Burnout e dipendenza da algoritmo e persona.'},
+ c:{title:'C · Professionalizzazione media business',body:'Struttura giuridica/fiscale chiara, redazione pagata, commerciale, media kit, accesso stampa sistematico, target traffico/sponsor.',
+    pro:'Credibilità B2B, possibile scala.',contro:'Costi fissi veri: servono capitali o ricavi già esistenti.',impegno:'Full-time più team.',rischi:'Bruciare cassa inseguendo i portali sul loro terreno.'}
+};
+var scenDetail=document.getElementById('scen-detail');
+function showScen(k){
+ var s=scen[k];
+ scenDetail.innerHTML='<h3 style="margin-top:0;font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.4rem">'+s.title+'</h3><p>'+s.body+'</p>'+
+ '<div class="detail-cols"><div><h4>Pro</h4><p>'+s.pro+'</p><h4>Contro</h4><p>'+s.contro+'</p></div><div><h4>Impegno</h4><p>'+s.impegno+'</p><h4>Rischi</h4><p>'+s.rischi+'</p></div></div>';
+}
+Array.prototype.forEach.call(document.querySelectorAll('.scen-btn'),function(b){
+ b.addEventListener('click',function(){
+  Array.prototype.forEach.call(document.querySelectorAll('.scen-btn'),function(x){x.setAttribute('aria-pressed','false')});
+  b.setAttribute('aria-pressed','true');showScen(b.getAttribute('data-scen'));
+ });
+});
+showScen('a');
+</script>
+</body>
+</html>
